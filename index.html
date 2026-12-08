@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Danzzlone Planet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Area permainan Danzzlone Planet"></canvas>
+
+  <!-- ===== HUD (tampil saat bermain) ===== -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="pill"><span class="coin-icon"></span><b id="hudCoins">0</b></div>
+      <div class="pill timer">⏱ <b id="hudTime">00:00</b> <span class="speed">⚡<b id="hudSpeed">x1.00</b></span></div>
+      <div class="pill small">⭐ Skor: <b id="hudScore">0</b></div>
+      <div class="pill small">🏆 Best: <b id="hudBest">0</b></div>
+    </div>
+    <div class="hud-center">
+      <h2 id="hudLevel">Level 1</h2>
+      <div id="levelDots" class="dots"></div>
+      <div id="hudGoal" class="goal"></div>
+      <div id="hudHearts" class="hearts"></div>
+    </div>
+    <div class="hud-right">
+      <button class="round" id="btnPause" title="Pause (P)">❚❚</button>
+    </div>
+
+    <div class="panel controls-panel">
+      <h3>Controls</h3>
+      <div><kbd class="wide">Space</kbd> atau <kbd>↑</kbd></div>
+      <div>= Lompat</div>
+      <div><kbd>P</kbd> Pause &nbsp;<kbd>R</kbd> Ulang</div>
+    </div>
+
+    <div class="panel info-panel">
+      <div class="mini-planet" id="infoIcon"></div>
+      <div>
+        <h3 id="infoName">Tiny Planet</h3>
+        <p id="infoDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tombol sentuh untuk HP / tablet -->
+  <div id="touch" class="hidden">
+    <button id="tJump" aria-label="Lompat">LOMPAT</button>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- ===== MENU UTAMA ===== -->
+  <section id="screenMenu" class="screen menu">
+    <h1 class="logo">Danzzlone<span>Planet</span></h1>
+    <p class="tagline">Kelilingi planet, kumpulkan koin, dan hindari rintangan!</p>
+    <div class="stats">
+      <div class="pill"><span class="coin-icon"></span><b id="menuCoins">0</b></div>
+      <div class="pill">🏆 <b id="menuBest">0</b></div>
+    </div>
+    <button class="btn primary" id="btnPlay">▶ Play</button>
+    <button class="btn" id="btnPlanets">🪐 Pilih Planet</button>
+    <button class="btn" id="btnCostumes">👕 Kostum</button>
+    <button class="btn" id="btnHowto">❔ Cara Bermain</button>
+    <div class="row">
+      <button class="btn mini" id="btnSound">🔊 Suara</button>
+      <button class="btn mini" id="btnMusic">🎵 Musik</button>
+    </div>
+  </section>
+
+  <!-- ===== PILIH PLANET ===== -->
+  <section id="screenPlanets" class="screen hidden">
+    <h2 class="title">Pilih Planet</h2>
+    <div class="pill"><span class="coin-icon"></span><b id="shopCoins">0</b></div>
+    <div id="planetList" class="planet-list"></div>
+    <button class="btn" data-action="menu">← Kembali</button>
+  </section>
+
+  <!-- ===== PILIH KOSTUM ===== -->
+  <section id="screenCostumes" class="screen hidden">
+    <h2 class="title">Pilih Kostum</h2>
+    <div class="pill"><span class="coin-icon"></span><b id="costumeCoins">0</b></div>
+    <div id="costumeList" class="planet-list"></div>
+    <button class="btn" data-action="menu">← Kembali</button>
+  </section>
+
+  <!-- ===== CARA BERMAIN ===== -->
+  <section id="screenHowto" class="screen hidden">
+    <div class="card">
+      <h2 class="title">Cara Bermain</h2>
+      <ul>
+        <li>Astronaut berlari otomatis. Planet berputar membawa rintangan ke arahmu.</li>
+        <li>Tekan <kbd>Space</kbd> atau <kbd>↑</kbd> untuk <b>melompat</b>. Keduanya sama. Di HP: ketuk layar atau tombol LOMPAT.</li>
+        <li>Ambil <b>SEMUA koin</b>. Setelah koin terakhir, <b>Bintang Emas</b> muncul. Ambil bintang itu untuk menyelesaikan level.</li>
+        <li>⚡ Makin lama kamu bertahan, planet berputar makin cepat (mulai dari x1.00 di tiap level). Level berikutnya dimulai lebih cepat.</li>
+        <li>Menabrak sisi peti, batu, atau pagar melukaimu. Lompati, atau mendarat di atasnya.</li>
+        <li>Bola duri dan drone juga melukaimu. <b>Slime</b> bisa dikalahkan dengan diinjak.</li>
+        <li>❤️ menambah nyawa, 🛡️ melindungi dari satu serangan.</li>
+        <li>Koin dipakai membuka planet dan membeli 👕 kostum. Tekan <kbd>P</kbd> untuk pause.</li>
+      </ul>
+      <button class="btn" data-action="menu">← Kembali</button>
+    </div>
+  </section>
+
+  <!-- ===== PAUSE ===== -->
+  <section id="screenPause" class="screen dim hidden">
+    <div class="card">
+      <h2 class="title">Pause</h2>
+      <button class="btn primary" id="btnResume">▶ Lanjutkan</button>
+      <button class="btn" data-action="restart">↻ Restart Level</button>
+      <button class="btn" data-action="menu">⌂ Menu Utama</button>
+    </div>
+  </section>
+
+  <!-- ===== LEVEL SELESAI ===== -->
+  <section id="screenWin" class="screen dim hidden">
+    <div class="card">
+      <h2 class="title gold" id="winTitle">Level Selesai!</h2>
+      <div class="big-stars">★★★</div>
+      <div id="winStats" class="result"></div>
+      <button class="btn primary" id="btnNext">Level Berikutnya ▶</button>
+      <button class="btn" data-action="restart">↻ Ulangi Level</button>
+      <button class="btn" data-action="menu">⌂ Menu Utama</button>
+    </div>
+  </section>
+
+  <!-- ===== GAME OVER ===== -->
+  <section id="screenOver" class="screen dim hidden">
+    <div class="card">
+      <h2 class="title danger">Game Over</h2>
+      <div id="overStats" class="result"></div>
+      <button class="btn primary" data-action="restart">↻ Restart</button>
+      <button class="btn" data-action="menu">⌂ Menu Utama</button>
+    </div>
+  </section>
+
+  <div id="wipe"></div>
+
+  <!-- Urutan script PENTING: file dasar dulu, game.js paling akhir -->
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/planet.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
