@@ -1,87 +1,37 @@
-# Danzzlone Planet 🪐
+Mini game - Danzzlone Planet
+#1 
+Deskripsi promt game :
+Kamu adalah seorang Game Developer profesional Designer yang berpengalaman dalam membuat mini game yang dapat dijalankan di browser yang seru, interaktif, dan memiliki tampilan seperti game premium. Saya adalah seorang pemula yang sedang belajar membuat mini game dan ingin mengembangkan game berjudul danzzlone Planet, yaitu game 2D/3D bergaya kartun tentang seorang astronaut kecil yang berlari mengelilingi planet mungil dengan nuansa berada di luar angkasa. Buat tampilan planet berbentuk bulat dengan permukaan rumput hijau, pepohonan, bebatuan, dan jalan kecil, menggunakan latar luar angkasa berwarna biru tua dan ungu dengan efek awan antar bintang atau kabut bintang. Buat gameplay danzzlone berfokus pada bergerak mengitari planet, melompat melewati rintangan, mengumpulkan koin, dan menghindari musuh atau tantangan. Tambahkan fitur skor, jumlah koin, level, high score, tombol pause, serta sistem membuka planet baru dengan tingkat kesulitan berbeda. Gunakan animasi yang halus, efek partikel kecil saat mengambil koin, dan UI yang modern serta responsif. Buat game ini menggunakan Bahasa pemograman HTML, CSS, dan JavaScript agar dapat dimainkan langsung di browser, dengan kontrol tombol panah untuk bergerak dan Space untuk melompat. Pastikan gameplay game danzzlone ringan saat dijalankan, dan menarik untuk dimainkan
 
-Game browser: astronaut kecil berlari mengelilingi planet yang berputar. HTML + CSS + JavaScript murni, tanpa backend, tanpa library, tanpa file gambar/suara.
 
-## Cara menjalankan
-1. Ekstrak ZIP.
-2. Klik dua kali `index.html` (Chrome, Edge, atau Firefox).
 
-Saat mengedit kode, pakai VS Code + ekstensi **Live Server** (klik kanan `index.html` → *Open with Live Server*).
+Fitur – Fitur Dari Game Danzzlone ( sebelum refisi / penambahan fitur lainya ) :
+•	Movement & Gravity: Bergerak mengelilingi permukaan planet.
+•	Jump System: Melompat melewati rintangan.
+•	Coin Collection: Mengumpulkan koin dan mendapatkan skor.
+•	Obstacle & Enemy: Menghindari jebakan dan musuh.
+•	Level System: Menyelesaikan level dengan tingkat kesulitan berbeda.
+•	Planet Unlock: Membuka planet baru dengan lingkungan unik.
+•	High Score: Menyimpan skor terbaik pemain.
+•	Pause & Restart: Menghentikan atau mengulang permainan.
+•	Sound & Animation: Efek suara, animasi, dan visual interaktif.
+•	Save Progress: Menyimpan perkembangan permainan
 
-## Struktur folder
-```
-danzzlone-planet/
-├── index.html          Kerangka halaman: canvas, HUD, semua menu
-├── css/style.css       Warna, tombol, popup, transisi, tampilan HP
-└── js/
-    ├── config.js       Angka pengaturan, daftar PLANET dan KOSTUM
-    ├── storage.js      Simpan skor, koin, waktu tercepat, planet & kostum (localStorage)
-    ├── audio.js        Efek suara dan musik (Web Audio API)
-    ├── particles.js    Kilau koin, debu, tulisan skor melayang
-    ├── background.js   Bintang, nebula, planet lain, asteroid
-    ├── planet.js       Gambar planet, rumput, pohon, batu, pagar, bunga
-    ├── player.js       Gravitasi melingkar, lompat, animasi astronaut + kostum
-    ├── entities.js     Rintangan, musuh, koin, power-up, pembuat level
-    ├── ui.js           HUD, timer, menu, daftar planet & kostum
-    └── game.js         Game loop, status, tabrakan, input
-```
-Urutan `<script>` di `index.html` penting. `game.js` harus paling akhir.
 
-## Kontrol
-Hanya dua tombol permainan, fungsinya sama persis:
+#3
+Beberapa refisi sebelum perbaikan / tambahan fitur ( dari saya ) :
+1. Planet nya yang bergerak
+2. arrowkey / tombol panah untuk control ( mirip seperti flappy bird / dinosaurus    chrome)
+3. Koin nya harus habis terlebih dahulu supaya memunculkan Bintang dan dapat menyelesaikan level 
+4. menghilangkan fitur kamera
+5. Belum menambahkan fitur waktu selama game play dimulai
+6. Menambahkan beberapa kostum / pilihan caracter ( opsional )
 
-| Aksi | Keyboard | HP |
-|---|---|---|
-| Lompat | **Space** atau **↑** | ketuk layar / tombol LOMPAT |
-| Pause | P / Esc | tombol ❚❚ |
-| Restart level | R | menu Pause |
-| Suara | M | menu utama |
+Modif minimal 3 hal :
+•	Menambahkan beberapa pilihan karakter / skin astronaut
+•	Menambahkan checkpoint
+•	Menambahkan tampilan daftar skor tertinggi 
+•	Menambahkan tampilan berapa lama pemain berhasil bertahan
 
-Astronaut berlari otomatis di puncak planet; planet yang berputar membawa rintangan ke arahmu. Panah kiri/kanan/bawah dan WASD tidak dipakai lagi. Menahan tombol tidak mengulang lompat, dan menekan Space + ↑ bersamaan tetap satu lompat. Di menu dan popup, Space / ↑ / Enter menekan tombol utama layar itu.
-
-## Aturan main
-- Ambil **semua koin**. Setelah koin terakhir, **Bintang Emas** muncul (di tempat aman). Ambil bintang itu untuk menyelesaikan level.
-- Menabrak sisi peti/batu/pagar, bola duri, atau drone = kehilangan nyawa, lalu kebal sebentar. Slime bisa diinjak.
-- ⚡ **Kecepatan bertahap:** tiap level mulai dari x1.00, lalu naik halus selama timer berjalan (sekitar +10% per 10 detik, maksimum x1.8). Level yang lebih tinggi dan planet yang lebih sulit mulai dengan kecepatan dasar lebih besar, laju naiknya lebih cepat, dan rintangannya lebih banyak.
-- Skor: koin +10, injak slime +50, bintang +100, ditambah bonus waktu dan nyawa. Nyawa awal 3.
-
-### Cara kerja kecepatan
-Seluruh dunia permainan (lari, putaran planet, musuh) dijalankan dengan skala waktu `S = faktor dasar x pertambahan waktu`. Jarak lompat tetap sama di semua kecepatan, jadi level selalu bisa diselesaikan; yang berkurang hanya waktu untuk bereaksi. Semua angkanya ada di `js/config.js` (`speedRamp`, `maxRamp`, `levelSpeedStep`, `maxScale`).
-
-## Catatan perubahan
-**v3:** kontrol hanya Space / ↑ (lari otomatis ala Chrome Dino), planet berputar mengikuti laju lari, kecepatan naik bertahap, tabrakan sisi rintangan melukai, bintang muncul di posisi aman, ketuk layar untuk lompat di HP.
-**v2:** semua koin wajib, timer, kostum, kamera dihapus.
-
-## Cara mengembangkan
-
-### Mengubah kesulitan
-Edit `js/config.js`, misalnya `jumpPower: 560`, `startLives: 5`, atau `speedRamp: 0.006` (kenaikan kecepatan lebih lambat).
-
-### Menambah planet
-Tambahkan blok ke array `PLANETS` di `js/config.js` (nilai `speed` menentukan kecepatan dasar planet):
-```js
-{
-  id: 'ocean', name: 'Planet Laut', difficulty: 'Sedang', price: 800,
-  desc: 'Planet biru yang tenang.',
-  radius: 250, speed: 1.2, gravity: 0.7, grip: 0.8, hazard: 2,
-  colors: { soil: '#e8d29a', soilDark: '#a88c55', grass: '#2fb8c9', grassDark: '#177a99',
-            leaf: '#1f9e7a', leafLight: '#7ee8b8', rock: '#6a7fa8', glow: '#3fd8ff', flower: '#ffffff' },
-  enemies: ['slime', 'drone'],
-},
-```
-
-### Menambah kostum
-Salin satu baris di array `COSTUMES` (`js/config.js`), lalu ubah `id`, `name`, `price`, dan warnanya. Aksesori yang tersedia: `''`, `'ears'`, `'antenna'`, `'crown'`. Untuk aksesori baru, tambah satu cabang `else if` di `drawAccessory` (`js/player.js`).
-
-### Menambah musuh
-Di `js/entities.js`: tambah ukuran di `ENEMY_TYPES`, tambah cabang `else if` di `drawEnemy` (sebelum cabang drone), lalu masukkan ke `enemies` milik planet. Jika musuh melayang rendah, ingat bahwa semua koin wajib bisa diambil tanpa terluka.
-
-### Ide latihan
-- Magnet koin sebagai power-up baru.
-- Pengatur volume (`<input type="range">` + kalikan `vol` di `audio.js`).
-- Total waktu satu run penuh (jumlahkan `levelTime` tiap level).
-- Gambar sendiri dengan `new Image()` + `ctx.drawImage(...)`.
-
-## Debugging
-`F12` → tab **Console**. Coba `Game.lives = 5` atau `Storage.data.wallet = 999`.
-Reset progres: `localStorage.removeItem('danzzlone-planet-save-v1')` lalu muat ulang.
+Promt untuk refisi dan tambahan :
+Kamu adalah seorang senior game developer yang sudah berpengalaman dalam mengembangkan game browser dan memiliki kemampuan dalam html, css, javascript. saya ingin kamu membantu mengembangkan dan memperbaiki game saya yang bernama Danzzlone Planet, game saya dibuat menggunakan bahasa pemrograman html, css, dan javascript. sebelum mulai melakukan perubahan, pahami terlebih dahulu struktur folder dan seluruh kode yang sudah ada agar tidak merusak fitur sebelumnya. ada beberapa revisi dan tambahan yang ingin saya terapkan, yaitu meliputi :  ubah sistem kontrol karakter menjadi lebih sederhana dengan menghapus penggunaan seluruh Arrow Key sebagai kontrol pergerakan membuat planet memiliki pergerakan atau rotasi agar terlihat lebih hidup, menggunakan arrow key (tombol panah keyboard) sebagai kontrol utama karakter dengan sistem gameplay yang sederhana dan responsif seperti game flappy bird / chrome dinosaurus, membuat sistem koin yang mengharuskan pemain mengumpulkan seluruh koin terlebih dahulu sebelum bintang muncul sebagai tanda bahwa level dapat diselesaikan, kemudian seorang  pemain harus mengambil bintang tersebut untuk menyelesaikan level, menghilangkan seluruh fitur kamera, menambahkan fitur timer / waktu yang mulai berjalan ketika gameplay dimulai dan menampilkan durasi permainan, serta menambahkan beberapa pilihan karakter atau kostum yang bisa digunakan pemain (fitur ini opsional). Pastikan semua fitur saling terhubung dan berjalan dengan baik, tampilan game tetap menarik, responsif, serta gameplay yang efisien. Gunakan kode yang rapi, efisien, dan mudah dikembangkan kembali. Jangan membuat ulang / mengubah seluruh project / kode dari awal jika tidak diperlukan,lalu jelaskan bagian mana yang kamu ubah dan kenapa
